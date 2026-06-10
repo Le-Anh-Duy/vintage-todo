@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINTAGE TODO v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt theme-crt" id="appRoot">
+    <div class="scanlines"></div>
+
+    <header class="header">
+      <div class="header-badge">SYSTEM</div>
+      <h1 class="title">VINTAGE TODO v1.0</h1>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="header-time" id="headerTime">--:--:--</div>
+        <button class="settings-btn" id="settingsBtn" title="Settings / Theme">GEAR</button>
+      </div>
+    </header>
+
+    <div class="modal-overlay" id="settingsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>SETTINGS</h2>
+          <button class="modal-close" id="settingsClose">X</button>
+        </div>
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-title">THEME</div>
+          <div class="theme-list" id="themeList">
+            <label class="theme-option active" data-theme="crt">
+              <input type="radio" name="theme" value="crt" checked>
+              <div class="theme-swatch" style="background:#000;color:#33ff33">G</div>
+              <div class="theme-label"><strong>CRT Terminal</strong><span>Green phosphor, scanlines, glow</span></div>
+            </label>
+            <label class="theme-option" data-theme="amber">
+              <input type="radio" name="theme" value="amber">
+              <div class="theme-swatch" style="background:#000;color:#ffb000">A</div>
+              <div class="theme-label"><strong>Amber Terminal</strong><span>Amber phosphor, warm retro glow</span></div>
+            </label>
+            <label class="theme-option" data-theme="win95">
+              <input type="radio" name="theme" value="win95">
+              <div class="theme-swatch" style="background:#c0c0c0;color:#000">95</div>
+              <div class="theme-label"><strong>Windows 95</strong><span>Classic grey, raised borders</span></div>
+            </label>
+            <label class="theme-option" data-theme="paper">
+              <input type="radio" name="theme" value="paper">
+              <div class="theme-swatch" style="background:#f5f0e8;color:#2c2c2c">P</div>
+              <div class="theme-label"><strong>Paper</strong><span>Cream background, warm ink tones</span></div>
+            </label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">ABOUT</div>
+          <p style="font-size:15px;line-height:1.6">VINTAGE TODO v1.0<br>Local to-do app with SQLite storage.<br>All data stays on your machine.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-title">SEARCH</div>
+          <input type="text" id="searchInput" placeholder="Search tasks..." class="crt-input">
+        </div>
+        <div class="panel">
+          <div class="panel-title">FILTERS</div>
+          <label>Status</label>
+          <select id="filterStatus" class="crt-select">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <label>Priority</label>
+          <select id="filterPriority" class="crt-select">
+            <option value="">All</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <label>Tag</label>
+          <select id="filterTag" class="crt-select">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div class="panel-title">SORT</div>
+          <select id="sortBy" class="crt-select">
+            <option value="created_at">Created</option>
+            <option value="due_date">Due Date</option>
+            <option value="priority">Priority</option>
+            <option value="title">Title</option>
+          </select>
+          <select id="sortOrder" class="crt-select">
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div class="panel-title">DATA</div>
+          <button id="exportBtn" class="crt-btn">EXPORT .JSON</button>
+          <button id="importBtn" class="crt-btn">IMPORT .JSON</button>
+          <input type="file" id="importFileInput" accept=".json,.txt" style="display:none">
+        </div>
+      </aside>
+      <main class="main">
+        <div class="panel">
+          <div class="panel-title">NEW TASK</div>
+          <form id="taskForm">
+            <div class="form-row">
+              <input type="text" id="taskTitle" placeholder="Task title..." class="crt-input" required>
+            </div>
+            <div class="form-row">
+              <textarea id="taskDesc" placeholder="Description..." class="crt-input crt-textarea"></textarea>
+            </div>
+            <div class="form-row form-row-inline">
+              <div><label>Due</label><input type="date" id="taskDue" class="crt-input crt-date"></div>
+              <div><label>Priority</label>
+                <select id="taskPriority" class="crt-select">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div><label>Status</label>
+                <select id="taskStatus" class="crt-select">
+                  <option value="pending">Pending</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div><label>Tags</label><input type="text" id="taskTags" placeholder="tag1, tag2..." class="crt-input"></div>
+            </div>
+            <button type="submit" class="crt-btn crt-btn-primary">ADD TASK</button>
+            <button type="button" id="cancelEdit" class="crt-btn" style="display:none">CANCEL</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel-title" id="taskCount">TASKS (0)</div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </main>
+    </div>
+    <footer class="footer">
+      <span>VINTAGE TODO v1.0</span>
+      <span id="footerStatus">READY</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
